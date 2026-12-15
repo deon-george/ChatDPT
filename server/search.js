@@ -1,5 +1,4 @@
-import {profiles,keywords} from '../src/search.js'
-import saved from './profile-data.json' with {type:'json'}
+import {profiles,keywords,webKeywords} from '../src/search.js'
 
 const cache=new Map()
 async function cached(key,load){
@@ -11,22 +10,20 @@ async function cached(key,load){
  cache.set(key,{value,expires:now+600000})
  return value
 }
-async function json(url,headers){
- const response=await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(4300)})
+async function json(url,options,timeout=4300){
+ const response=await fetch(url,{...options,redirect:'error',signal:AbortSignal.timeout(timeout)})
  if(!response.ok)throw Error(String(response.status))
  return response.json()
 }
-export function allowed(site,link){
+function resultUrl(link){
  try{
-  const u=new URL(link)
-  if(u.protocol!=='https:'||u.port||u.username||u.password)return false
-  const host=u.hostname.replace(/^www\./,'')
-  if(host!==new URL(profiles[site]).hostname.replace(/^www\./,''))return false
-  const path=u.pathname.toLowerCase()
-  if(site==='LinkedIn')return /^\/(in\/deon-george-vadakkel\/?|posts\/deon-george-vadakkel_[\w-]+\/?)$/.test(path)
-  if(site==='Instagram')return /^\/deongeorgevadakkel\/(?:p\/[\w-]+\/?|reel\/[\w-]+\/?)?$/.test(path)||path==='/deongeorgevadakkel'
-  return /^\/deon-george(?:\/[\w.-]+)?\/?$/.test(path)
- }catch{return false}
+  const url=new URL(link)
+  if(['https:','http:'].includes(url.protocol)&&!url.username&&!url.password)return url
+ }catch{}
+}
+export function allowedGitHub(link){
+ const url=resultUrl(link)
+ return url?.protocol==='https:'&&!url.port&&url.hostname.replace(/^www\./,'')==='github.com'&&/^\/deon-george(?:\/[\w.-]+)?\/?$/i.test(url.pathname)
 }
 const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()
 const synonyms={cybersecurity:'security phishing malware',internship:'intern internships',certifications:'certificate certification',education:'degree student college',skills:'programming developer',friends:'friend',ai:'artificial intelligence',games:'game'}
@@ -45,7 +42,7 @@ export function rank(rows,terms){
  }).filter(r=>!terms.length||r.score).sort((a,b)=>b.score-a.score)
  const seen=new Set()
  return scored.filter(r=>{
-  const key=r.url.split(/[?#]/)[0].replace(/\/$/,'')+(r.saved?' '+r.text:'')
+  const key=r.url.split(/[?#]/)[0].replace(/\/$/,'')
   if(seen.has(key))return false
   seen.add(key)
   return true
@@ -53,10 +50,10 @@ export function rank(rows,terms){
 }
 async function github(terms,token){
  const headers={'User-Agent':'ChatDPT-portfolio',...(token?{Authorization:'Bearer '+token}:{})}
- const get=path=>cached(path,()=>json('https://api.github.com/'+path,headers))
+ const get=path=>cached(path,()=>json('https://api.github.com/'+path,{headers}))
  const [user,repos]=await Promise.allSettled(['users/deon-george','users/deon-george/repos?sort=pushed&per_page=100&type=owner'].map(get))
  if(!user.value&&!repos.value)throw Error('GitHub unavailable')
- const rows=(repos.value||[]).filter(r=>!r.private&&/^[a-z0-9_.-]+$/i.test(r.name)&&allowed('GitHub',r.html_url)).map(r=>({
+ const rows=(repos.value||[]).filter(r=>!r.private&&/^[a-z0-9_.-]+$/i.test(r.name)&&allowedGitHub(r.html_url)).map(r=>({
   title:r.name,url:r.html_url,date:r.pushed_at?.slice(0,10),
   text:[r.description,r.language,r.topics?.join(', '),r.stargazers_count+' stars',r.forks_count+' forks'].filter(Boolean).join(' · '),tags:'repository'
  }))
@@ -82,20 +79,27 @@ async function github(terms,token){
  return {hits,status:user.value&&repos.value?'ok':'partial'}
 }
 export async function search(site,query,env){
- const terms=keywords(query)
- if(site==='GitHub')return github(terms,env.GITHUB_TOKEN)
- const rows=saved[site].filter(r=>allowed(site,r.url)).map(r=>({...r,saved:true}))
- let status='unconfigured'
- if(env.BRAVE_SEARCH_API_KEY){
-  const scope=site==='LinkedIn'?'site:linkedin.com "deon-george-vadakkel"':'site:instagram.com/deongeorgevadakkel'
-  const params=new URLSearchParams({q:scope+' '+terms.join(' '),count:'15',text_decorations:'false'})
-  try{
-   const data=await cached(params.toString(),()=>json('https://api.search.brave.com/res/v1/web/search?'+params,{'X-Subscription-Token':env.BRAVE_SEARCH_API_KEY,Accept:'application/json'}))
-   for(const r of data.web?.results||[]){
-    if(allowed(site,r.url)&&r.description)rows.push({title:strip(r.title).slice(0,120),text:strip(r.description).slice(0,420),url:r.url.split(/[?#]/)[0]})
-   }
-   status='ok'
-  }catch{status='unavailable'}
- }
- return {hits:rank(rows,terms),status}
+ if(site==='GitHub')return github(keywords(query),env.GITHUB_TOKEN)
+ const q=webKeywords(query).join(' ')
+ if(!q)return {hits:[],status:'ok'}
+ if(!env.SERPER_API_KEY)return {hits:[],status:'unconfigured'}
+ const body=JSON.stringify({q})
+ try{
+  const data=await cached('serper:'+body,()=>json('https://google.serper.dev/search',{
+   method:'POST',
+   headers:{'X-API-KEY':env.SERPER_API_KEY,'Content-Type':'application/json'},
+   body
+  },9000))
+  const hits=[]
+  const seen=new Set()
+  for(const result of data.organic||[]){
+   const url=resultUrl(result?.link)
+   const title=strip(result?.title).slice(0,120)
+   if(!url||!title||seen.has(url.href))continue
+   seen.add(url.href)
+   hits.push({title,text:strip(result.snippet).slice(0,420),url:url.href,source:url.hostname,score:-hits.length})
+   if(hits.length===3)break
+  }
+  return {hits,status:'ok'}
+ }catch{return {hits:[],status:'unavailable'}}
 }

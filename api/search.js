@@ -1,4 +1,4 @@
-import {profiles} from '../src/search.js'
+import {searchSources} from '../src/search.js'
 import {search} from '../server/search.js'
 
 let reset=0,requests=0
@@ -16,7 +16,7 @@ export default async function handler(req,res,env=process.env){
    body=JSON.parse(raw)
   }
   const {site,query}=body
-  if(!Object.hasOwn(profiles,site)||typeof query!=='string'||query.length>400)return send(400,{})
+  if(!searchSources.includes(site)||typeof query!=='string'||query.length>400)return send(400,{})
   if(Date.now()>reset){reset=Date.now()+60000;requests=0}
   if(++requests>90)return send(429,{})
   try{return send(200,await search(site,query,env))}

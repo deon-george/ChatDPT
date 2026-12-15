@@ -33,15 +33,14 @@ The browser requests third-party cards when the analytics reply opens. Providers
 
 Add PNG, JPG, JPEG, WEBP or GIF files to `Images/`. The app derives searchable names from each filename and shows the matching image when a question includes that name (for example, `show my friends` matches `friends.png`). `npm run dev`, `npm test` and `npm run build` copy the image files to `public/images` and regenerate `src/images.json`. Use meaningful filenames with distinctive words to make matching predictable.
 
-## Profile search
+## Web search
 
-The globe beside the input switches between Auto (select relevant profiles), On (all three), and Off (local answers). The choice persists on this browser. The app sends up to eight keywords to the same-origin /api/search endpoint. GitHub metadata is matched locally on the server. LinkedIn and Instagram searches send these keywords to Brave when configured. Results in chat history are snapshots. Ask again to refresh them.
+The globe beside the input switches between Auto (search when relevant), On (search the web and GitHub), and Off (local answers). The choice persists in this browser. ChatDPT sends up to eight keywords to the same-origin `/api/search` endpoint. Serper searches the public web and returns source links. Questions about GitHub can use the dedicated GitHub API search. Chat history stores snapshots of results.
 
 Run npm run dev or npm run preview to serve the app and API together. For Vercel deploy the full project with the Vite preset, including api/ and server/. Serving dist alone does not provide the endpoint.
 
 - GitHub uses the public profile and up to 100 most recently pushed owned public repositories. It can supplement a matching repository with a README excerpt or latest commit. GITHUB_TOKEN is optional.
-- For indexed LinkedIn and Instagram snippets, put BRAVE_SEARCH_API_KEY in .env.local and restart Vite. In Vercel set it under project environment variables and redeploy. Use a Brave Search API plan suitable for your usage and storage. Set a provider spending limit. Results are cached per running server for ten minutes. Only matching profile paths and identifiable author paths are accepted. Generic Instagram post URLs do not establish the author.
-- For manually selected public excerpts from personal exports, edit server/profile-data.json. Each array accepts objects with title, text, url and optional date (YYYY-MM-DD). Use the exact public profile URL for excerpts without an author-specific permalink. Include only material intended for visitors. Restart or redeploy after editing. Saved excerpts work without a Brave key.
+- For web search, put `SERPER_API_KEY` in `.env.local` and restart Vite. In Vercel, set it under project environment variables and redeploy. Results are cached per running server for ten minutes.
 
 Never put API credentials in VITE_ variables. The API limits requests per running instance. For public deployments configure provider quotas and hosting rate limits as well.
 

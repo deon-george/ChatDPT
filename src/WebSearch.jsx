@@ -11,7 +11,7 @@ export function SearchMode({mode,change,expanded,toggle}){
    <div className="dismiss" onClick={toggle}/>
    <div className="menu modes" role="group" aria-label="Web search">
     <strong>Web search</strong>
-    {[['auto','Auto','Choose relevant profiles'],['on','On','Search all three profiles'],['off','Off','Use local answers only']].map(([id,label,hint])=>
+    {[['auto','Auto','Search when relevant'],['on','On','Search the web and GitHub'],['off','Off','Use local answers only']].map(([id,label,hint])=>
      <button key={id} type="button" aria-pressed={mode===id} onClick={()=>change(id)}><div>{label}<small>{hint}</small></div>{mode===id&&<Check/>}</button>)}
    </div>
   </>}
@@ -27,12 +27,12 @@ export function Sources({web,summary}){
   {pending.length>0&&<div className="searching" role="status"><LoaderCircle/>Searching {pending.join(', ')}…</div>}
   {results.length>0&&<><strong><Globe/>Sources</strong>
    {results.map((r,i)=><a key={r.url+i} href={r.url} target="_blank" rel="noreferrer">
-    <small>{r.site}{r.saved?' · Saved profile excerpt':''}{r.date?' · '+r.date:''}</small>
+    <small>{r.source||r.site}{r.saved?' · Saved profile excerpt':''}{r.date?' · '+r.date:''}</small>
     <strong>{r.title}<ArrowUpRight/></strong>{(!summary||r!==results[0])&&<span>{r.text}</span>}
    </a>)}</>}
   {rows.map(([site,r])=>{
    const note=notices[r.status]||(r.status==='ok'&&!r.hits.length?'No matching public results':'')
-   return note?<small key={site}><a href={profiles[site]} target="_blank" rel="noreferrer">{site} ↗</a> · {note}</small>:null
+   return note?<small key={site}>{Object.hasOwn(profiles,site)?<a href={profiles[site]} target="_blank" rel="noreferrer">{site} ↗</a>:site} · {note}</small>:null
   })}
  </section>
 }

@@ -60,6 +60,14 @@ test('small talk responds as the portfolio assistant',()=>{
  assert.match(answer('Who are you?').text,/Chat Deon's Portfolio Transformer/)
 })
 
+test('ChatDPT identity questions give its full form',()=>{
+ for(const prompt of ['What is ChatDPT?', 'Tell me about ChatDPT', 'What does ChatDPT stand for?', 'ChatDPT full form', 'പോർട്ട്ഫോളിയോ ChatDPT പറ്റി പറയൂ']){
+  const reply=answer(prompt)
+  assert.match(reply.text,/Chat Deon's Portfolio Transformer/,prompt)
+  assert.equal(reply.topic,'conversation',prompt)
+ }
+})
+
 test('current weather accepts a city or asks for one',()=>{
  assert.equal(answer('weather in Kottayam today?').location,'Kottayam')
  assert.equal(answer('How’s the weather?').topic,'weather:location')

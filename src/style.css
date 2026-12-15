@@ -28,6 +28,11 @@ footer{padding:10px 0 24px}
 .home footer{margin:auto;padding:0 0 14vh}
 h1{text-align:center;font-size:26px;font-weight:400;margin:0 0 37px}
 .composer{position:relative}
+.composer-caption{margin:8px 0 0;text-align:center;font-size:.8rem;line-height:1.4;color:rgb(255 255 255 / 60%)}
+.light .composer-caption{color:rgb(0 0 0 / 60%)}
+.jump-to-latest{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:44px;height:44px;justify-content:center;border:1px solid var(--muted);border-radius:50%;background:var(--field);color:var(--fg);box-shadow:0 2px 10px #0003}
+.jump-to-latest:hover{background:var(--line)}
+.jump-to-latest:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 form{background:var(--field);border:1px solid var(--line);border-radius:28px;padding:7px 8px;gap:9px;color:var(--muted);font-size:16px}
 form button{border-radius:23px;gap:6px}
 form button:hover{background:var(--line)}
@@ -88,6 +93,16 @@ article{margin-bottom:25px}
 .github small{color:var(--muted)}
 @container(max-width:590px){.charts{grid-template-columns:minmax(0,1fr)}}
 .profile-photo{display:block;width:min(100%,440px);max-height:560px;object-fit:cover;object-position:center 35%;margin:16px 0 8px;border:1px solid var(--line);border-radius:18px}
+.image-gallery{flex:1;min-height:0;overflow:auto;padding:16px 0 28px}
+.image-gallery-heading,.image-grid{width:min(1020px,94%);margin:0 auto}
+.image-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.image-gallery-heading h1{margin:0;text-align:left}
+.image-gallery-heading button{border:1px solid var(--line)}
+.image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;padding:0;list-style:none}
+.image-grid a{display:block;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--field)}
+.image-grid a:hover,.image-grid a:focus-visible{border-color:var(--mint)}
+.image-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--edge)}
+.image-grid span{display:block;padding:10px 12px;overflow-wrap:anywhere}
 
 form .web-toggle{gap:5px;font-size:14px;color:var(--mint)}
 form .web-toggle[aria-label$="off"]{color:var(--muted)}
@@ -105,3 +120,31 @@ form .modes small,.sources small,.searching{color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){.searching svg{animation:spin 1s linear infinite}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:460px){form button[title="Suggest a question"]{display:none}}
+
+.reply-actions{display:flex;gap:3px;color:var(--muted)}
+.reply-actions button[aria-pressed=true]{color:var(--mint);background:var(--field)}
+.reply-actions button[aria-pressed=true] svg{fill:currentColor}
+.account{position:sticky;bottom:0;background:var(--edge)}
+.identity{width:100%;color:var(--fg)}
+.identity svg{margin-left:auto}
+.account-menu{position:absolute;bottom:100%;left:2px;right:2px;z-index:2;background:var(--field);border:1px solid var(--line);border-radius:15px;padding:6px;box-shadow:0 8px 32px #0004;max-height:65dvh;overflow:auto;color:var(--fg)}
+.account-menu small{overflow-wrap:anywhere;padding:6px 10px}
+.account-menu button,.account-menu a{width:100%;padding:10px}
+.account-menu button:hover,.account-menu a:hover{background:var(--line)}
+.account-dialog{width:min(92vw,420px);max-height:85dvh;border-radius:20px;background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:24px;line-height:1.5}
+.account-dialog::backdrop{background:#0009}
+.dialog-close{float:right}
+.account-dialog h2{margin:0;font-size:1.3em}
+.account-dialog img{width:82px;height:82px;object-fit:cover;border-radius:50%}
+.profile-login{margin:12px 0;width:100%;padding:12px;border:1px solid var(--line)}
+.profile-login img{width:44px;height:44px}
+.login-form{display:grid;background:none;border:0;border-radius:0;padding:0;margin-bottom:12px;font-size:inherit;color:inherit}
+.login-form label{display:grid;gap:5px;min-width:0}
+.login-form input,.settings-page select{font:inherit;padding:10px;border:1px solid var(--muted);border-radius:10px;background:var(--field);color:var(--fg);min-width:0}
+.login-form>button:last-child{width:100%;height:auto;min-height:42px;border-radius:12px}
+.settings-page{width:min(92%,650px);margin:16px auto 48px}
+.settings-page h1{text-align:left;margin:22px 0}
+.settings-page label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.settings-page input,.settings-page select{width:min(100%,175px);accent-color:var(--mint)}
+.settings-page p{padding:20px;background:var(--field);border-radius:14px;line-height:1.5}
+.composer textarea{font-size:var(--input-size);line-height:1.4;scrollbar-width:none}

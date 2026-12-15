@@ -28,6 +28,9 @@ export function answer(input,previous){
  const bio='About '+name+'\n\n'+data.summary
  const result=(text,links={},topic=null)=>({text,links,topic})
  const conversation=text=>result(text,{},'conversation')
+ const identity="I’m ChatDPT, short for Chat Deon's Portfolio Transformer. I can answer questions about "+name+"."
+ if(/^(?:(?:what (?:is|s)|tell me about|about|explain) (?:the )?)?(?:portfolio )?chatdpt(?: portfolio| full form)?$|^(?:what (?:is|s) (?:the )?)?full form of chatdpt$|^what does chatdpt stand for$/.test(q))
+  return conversation(identity)
  if(/^(hi+|hai+|hey+|hello+)( there| chatdpt| chatgpt)?$|^good (morning|afternoon|evening)$/.test(q))
   return conversation('Hello! I’m ChatDPT. What would you like to know about '+name+'?')
  if(/^(how are you|how are you doing|how you doing|how s it going|how it going|how are things|what s up|what up|hows it going)( today| chatdpt)?$/.test(q))
@@ -55,7 +58,7 @@ export function answer(input,previous){
  }).filter(entry=>entry.tokens.length>0&&entry.matched===entry.tokens.length).sort((a,b)=>b.matched-a.matched||b.tokens.length-a.tokens.length)[0]
  if(imageMatch)return result(imageMatch.image.name,{},'image:'+imageMatch.image.name)
  if(/^(who are you|who is deon|who is deon george|about you|about yourself|about deon|about deon george|tell me about deon|tell me about deon george|tell me about yourself|introduce yourself|deon george|deon)$/.test(q) || /എന്നെപ്പറ്റി|എന്നെ കുറിച്ച്|ഡിയോണിനെ കുറിച്ച്/.test(input))
-  return result(q==='who are you' ? "I’m ChatDPT, short for Chat Deon's Portfolio Transformer. I can answer questions about "+name+"." : bio,{},'profile')
+  return result(q==='who are you' ? identity : bio,{},'profile')
  if(/\b(contributions?|contributed|streaks?|commits?|productive time|top languages|profile views|github trophies|github stats|github statistics|github analytics|github activity|github contributions|pull requests?)\b/.test(q) ||
     (/\bgithub\b/.test(q)&&/\b(stats|statistics|analytics|activity|languages|stars|graphs?|charts?)\b/.test(q)) ||
     /കോൺട്രിബ്യൂഷൻ|ഗിറ്റ്ഹബ് സ്റ്റാറ്റ്സ്/.test(input))
