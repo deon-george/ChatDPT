@@ -1,0 +1,61 @@
+{
+  "handle": "deon-george",
+  "cards": [
+    {
+      "name": "Profile Views",
+      "src": "https://komarev.com/ghpvc/?username=deon-george&color=blueviolet&style=flat-square&label=PROFILE+VIEWS"
+    },
+    {
+      "name": "GitHub Stats",
+      "src": "https://github-readme-stats-fast.vercel.app/api?username=deon-george&show_icons=true&theme=radical&hide_border=true&bg_color=0D1117"
+    },
+    {
+      "name": "Streak Stats",
+      "src": "https://streak-stats.demolab.com?user=deon-george&theme=radical&hide_border=true&background=0D1117"
+    },
+    {
+      "name": "Stats",
+      "src": "https://github-profile-summary-cards.vercel.app/api/cards/stats?username=deon-george&theme=radical"
+    },
+    {
+      "name": "Productive Time",
+      "src": "https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=deon-george&theme=radical&utcOffset=5.5"
+    },
+    {
+      "name": "Top Languages by Repo",
+      "src": "https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=deon-george&theme=radical"
+    },
+    {
+      "name": "Top Languages by Commit",
+      "src": "https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=deon-george&theme=radical"
+    },
+    {
+      "name": "Profile Details",
+      "src": "https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=deon-george&theme=radical"
+    },
+    {
+      "name": "GitHub Trophies",
+      "src": "https://raw.githubusercontent.com/deon-george/deon-george/HEAD/profile-trophies.svg"
+    }
+  ],
+  "stack": [
+    "c",
+    "java",
+    "python",
+    "js",
+    "html",
+    "css",
+    "react",
+    "nodejs",
+    "mysql",
+    "git",
+    "github",
+    "flask",
+    "bash",
+    "linux",
+    "figma",
+    "docker",
+    "vite",
+    "mongodb"
+  ]
+}

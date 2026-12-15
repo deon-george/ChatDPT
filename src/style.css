@@ -1,0 +1,107 @@
+*{box-sizing:border-box}
+.app{--bg:#000;--fg:#ececec;--muted:#bababa;--edge:#161616;--field:#1c1c1c;--line:#282828;--mint:#58afff;display:flex;height:100dvh;background:var(--bg);color:var(--fg);font:15px Arial,sans-serif}
+.light{--bg:white;--fg:#171717;--muted:#555;--edge:#eee;--field:#f3f3f3;--line:#ddd;--mint:#1866bb}
+button,a,strong,.brand,header,.recent,form{display:flex;align-items:center;gap:9px}
+button,a{font:inherit;color:inherit;background:none;border:none;cursor:pointer;text-decoration:none;padding:8px;border-radius:9px;text-align:left}
+button:hover,a:hover,.selected{background:var(--field);color:var(--fg)}
+svg{width:19px;height:19px;stroke-width:1.8;flex:none}
+aside,main{display:flex;flex-direction:column;min-width:0}
+aside{position:relative;z-index:3;overflow-y:auto;border-right:1px solid var(--edge);width:252px;flex:none;padding:0 6px 6px 5px;color:var(--muted);background:var(--bg)}
+.brand,header{height:54px;flex:none}
+.brand{font-weight:650;font-size:20px;letter-spacing:-.7px;padding:0 5px 0 10px;color:var(--fg);margin-bottom:9px}
+.brand button,.recent button{color:var(--muted)}
+.brand button:first-child,.recent button,.resume{margin-left:auto}
+aside>button,nav button{min-height:38px;padding:8px 11px}
+.recent{margin:23px 0 4px;padding-left:11px;height:37px;flex:none}
+aside input{border:1px solid var(--line);background:var(--field);color:inherit;padding:10px;border-radius:10px;font:inherit}
+nav{overflow:auto;flex:1 0 75px;scrollbar-width:thin}
+nav button{width:100%;height:39px}
+nav span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+small{font-size:13px;display:block;margin-top:4px}
+.identity{padding:7px 10px;min-height:52px}
+.identity b{display:grid;place-items:center;border-radius:50%;background:#f59f0a;color:white;width:26px;height:26px;font-size:10px;font-weight:400}
+main{flex:1;overflow:auto;position:relative}
+header{padding:0 4px;gap:14px}
+.resume{color:var(--mint);gap:5px}
+footer,.thread{width:min(808px,94%);margin:0 auto}
+footer{padding:10px 0 24px}
+.home footer{margin:auto;padding:0 0 14vh}
+h1{text-align:center;font-size:26px;font-weight:400;margin:0 0 37px}
+.composer{position:relative}
+form{background:var(--field);border:1px solid var(--line);border-radius:28px;padding:7px 8px;gap:9px;color:var(--muted);font-size:16px}
+form button{border-radius:23px;gap:6px}
+form button:hover{background:var(--line)}
+form>button:first-child{color:var(--fg)}
+textarea{flex:1;min-width:0;resize:none;background:none;border:0;outline:0;font:inherit;line-height:22px;padding:7px 0;max-height:140px;color:var(--fg)}
+textarea::placeholder{color:var(--muted)}
+form:focus-within{border-color:var(--muted)}
+form>button:last-child{background:#2c66c4;color:white;border-radius:50%;height:38px;width:38px;justify-content:center}
+form>button:last-child:hover{background:#3576de}
+form button[aria-pressed=true]{color:#ff7575}
+.shade{display:none}
+.subnav{padding-left:22px}
+.subnav>*{width:100%}
+.subnav a svg:last-child{margin-left:auto}
+.dismiss,.shade{position:fixed;inset:0;z-index:1}
+.menu{position:absolute;bottom:calc(100% + 8px);z-index:2;background:var(--field);border:1px solid var(--line);padding:6px;border-radius:16px;width:210px;max-height:35dvh;overflow:auto;box-shadow:0 5px 22px #0003}
+.home .menu{top:calc(100% + 8px);bottom:auto;max-height:36dvh}
+.menu button,.menu a{width:100%;padding:10px}
+.menu button:hover,.menu a:hover{background:var(--line)}
+.feed{flex:1;min-height:150px;overflow:auto}
+.thread{line-height:1.65;overflow-wrap:anywhere}
+.question{border-radius:20px;background:var(--field);padding:12px 20px;margin:20px 0 25px auto;max-width:85%;width:fit-content;white-space:pre-wrap}
+article{margin-bottom:25px}
+.body{white-space:pre-line;margin:12px 0}
+.project,.link{color:var(--mint);padding:6px 0}
+.project:hover,.link:hover{text-decoration:underline;background:none}
+@media(max-width:760px){
+ aside{position:fixed;inset:0 auto 0 0;z-index:4;width:min(285px,85vw)}
+ .shade{display:block;background:#0008;z-index:3}
+ header{gap:4px}
+ form{gap:2px;padding:6px}
+ form span{display:none}
+ h1{font-size:24px;margin-bottom:28px}
+ textarea{padding-left:4px}
+}
+@media(max-height:530px){
+ .home footer{padding-bottom:12px}
+ .home .menu,.menu{position:fixed;inset:10px auto auto 50%;transform:translateX(-50%);max-height:80dvh}
+ aside{overflow:auto}
+ nav{flex:1 0 70px}
+}
+
+.github{container-type:inline-size}
+.gh-head,.unavailable,.github ul{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gh-head{justify-content:space-between;margin-bottom:14px}
+.gh-head a{padding:0;color:var(--mint);font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.charts figure{margin:0;border-radius:14px;border:1px solid var(--line);background:var(--field);overflow:hidden}
+.charts .wide{grid-column:1/-1}
+.charts figcaption{padding:9px 14px;font-size:14px}
+.charts img{display:block;width:100%;height:auto;background:#0d1117;min-height:96px}
+.unavailable{padding:12px;font-size:13px;color:var(--muted)}
+.unavailable button,.unavailable a{color:var(--mint);padding:4px}
+.github details{margin:16px 0 8px}
+.github summary{cursor:pointer}
+.github ul{list-style:none;padding:0}
+.github li{padding:3px 10px;background:var(--field);border-radius:8px}
+.github small{color:var(--muted)}
+@container(max-width:590px){.charts{grid-template-columns:minmax(0,1fr)}}
+.profile-photo{display:block;width:min(100%,440px);max-height:560px;object-fit:cover;object-position:center 35%;margin:16px 0 8px;border:1px solid var(--line);border-radius:18px}
+
+form .web-toggle{gap:5px;font-size:14px;color:var(--mint)}
+form .web-toggle[aria-label$="off"]{color:var(--muted)}
+form .modes{width:min(255px,90vw);color:var(--fg);font-size:14px}
+.modes strong{padding:10px}
+form .modes button{border-radius:9px;justify-content:space-between}
+form .modes button[aria-pressed=true]{color:var(--mint)}
+form .modes small,.sources small,.searching{color:var(--muted)}
+.sources{margin:18px 0;font-size:14px}
+.sources>a{display:block;padding:12px 15px;margin:9px 0;border:1px solid var(--line);background:var(--field);border-radius:14px}
+.sources>a:hover{border-color:var(--mint)}
+.sources>a strong{color:var(--mint);margin:3px 0}
+.sources small a{display:inline;padding:0;color:var(--mint)}
+.searching{display:flex;align-items:center;gap:8px;margin:12px 0}
+@media(prefers-reduced-motion:no-preference){.searching svg{animation:spin 1s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:460px){form button[title="Suggest a question"]{display:none}}

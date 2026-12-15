@@ -1,0 +1,17 @@
+{
+  "name": "chatdpt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/extract.js && vite",
+    "build": "node scripts/extract.js && vite build",
+    "test": "node scripts/extract.js && node tests/engine.test.js && node tests/render.test.js && node tests/search.test.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.4.6"
+  }
+}

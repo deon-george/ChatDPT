@@ -1,0 +1,67 @@
+{
+  "digest": "fb787a07239f93439733252cc1d9f65cd087c8c9a9903d7991c4a7ba933d1852",
+  "name": "Deon George",
+  "phone": "+91 7558908998",
+  "location": "Kottayam, Kerala",
+  "socials": {
+    "LinkedIn": "https://www.linkedin.com/in/deon-george-vadakkel/",
+    "GitHub": "https://github.com/deon-george",
+    "MuLearn": "https://app.mulearn.org/profile/deongeorge-1@mulearn",
+    "Behance": "https://www.behance.net/deongeorgeArt",
+    "Scratch MIT": "https://scratch.mit.edu/users/DeonGeorge"
+  },
+  "summary": "Motivated B.Tech student passionate about Coding, AI/ML, Game Development and UI/UX Design. Proficient in Python, C, HTML, CSS, Canva, and Figma. Interested in Agentic AI and building impactful technology solutions.",
+  "education": "B.Tech in Computer Science and Engineering 2023 – 2027\nSt. Joseph’s College of Engineering and Technology (KTU), Palai, Kerala\nB.Sc in Mathematics 2020 – 2023\nSt. George’s College of Arts and Science (MGU), Aruvithura, Kerala\nClass 12 2018 – 2020\nSt. Antony’s Public School, Anakkal\nClass 10 2017 – 2018\nSt. Antony’s Public School, Anakkal",
+  "skills": "Programming: Python, C, HTML, CSS\nTools: Git, GitHub, VS Code, Figma, Canva, Adobe Express\nOperating Systems: Windows, MacOS, Linux (2+ years experience)\nConcepts: AI/ML Basics, Agentic AI, Prompt Engineering",
+  "roles": [
+    "Design Team Member, SAEI SJCET Palai Jan 2025 – Jan 2026\n• Designed posters using Figma, Canva, and Adobe Express.\n• Collaborated with team members to create visually engaging content.",
+    "MuLearn Learner Sep 2023 – Present\n• Secured 3rd place in ScratchX (A Game Development Competition).\n• Achieved 2nd place in Think Ovation Ideathon.\n• Completed 30 days musprint challenge.\n• Reached Level 4.",
+    "AI-Integrated Digital Marketing Intern, IPSR Solutions Ltd Feb 2025 – Mar 2025\n• Worked on AI-based marketing strategies and campaign optimization.",
+    "National Cadet Corps (NCC) 2020 – 2023\n• Actively served as an NCC cadet, demonstrating discipline, leadership, and teamwork.\n• Assisted in organizing and hosting various events, war demos, and competitions including Best Cadet selection,\nRDC competition, and Tent Pitching Competition.\n• Successfully completed and passed both the B Certificate and C Certificate examinations during the three-year\ntenure.",
+    "Volunteer – Byte Arena, Asthra 10.0 Tech Fest 2025\n• Volunteered for Byte Arena, a mystery-solving competition conducted during Asthra 10.0.\n• Assisted in coordinating a multi-round event involving debugging-based clue solving, crossword challenges, and\nlogical problem-solving tasks.\n• Acted as a “culprit” in the final interrogation round, contributing to an interactive and immersive experience for\nparticipants."
+  ],
+  "items": [
+    {
+      "title": "Customer Relationship Management System (C & SQLite)",
+      "body": "Developed a menu-driven Customer Relationship Management System using C language with SQLite as the database backend. The system manages customer records, stores data efficiently, and performs operations such as adding, updating, deleting, and retrieving customer information.",
+      "url": "https://github.com/deon-george/micro-project_CRMS"
+    },
+    {
+      "title": "Server-Client Connection & Armstrong checking(C)",
+      "body": "A simple IPC (Inter-Process Communication) project in C using Named Pipes (FIFOs) to check whether a number is an Armstrong Number through a Server-Client architecture.",
+      "url": "https://github.com/deon-george/Server-Client-ArmstrongChecking"
+    },
+    {
+      "title": "CLI-Based Travel Itinerary Generator (Multi-Agent System)",
+      "body": "Developed a command-line travel itinerary generator using a multi-agent system as the final project of the MuLearn Agentic AI Bootcamp. The system coordinates multiple agents to gather inputs, process travel preferences, and generate structured travel plans efficiently.",
+      "url": "https://github.com/deon-george/multi_agent_travel_cli"
+    },
+    {
+      "title": "Pocket Diary – Chrome Extension",
+      "body": "Developed a minimalist Chrome extension to instantly capture, store, and export ideas efficiently. Designed for quick note-taking with a simple and distraction-free interface.",
+      "url": "https://github.com/deon-george/Pocket_diary"
+    },
+    {
+      "title": "Retro Space Shooter – Asthra 9.0 Tech Fest Project",
+      "body": "Developed a 2D space shooter game featuring a spaceship navigating through asteroids and alien enemies. Implemented hand gesture controls to steer and shoot using computer vision techniques. Players start with three lives and score points by dodging obstacles and eliminating enemies. Tech Stack: Pygame, OpenCV, MediaPipe, Gimp 3.0, Figma, Canva",
+      "url": "https://github.com/deon-george/Retro_Space_shooter"
+    },
+    {
+      "title": "Space Project 5.0 – Scratch MIT Project",
+      "body": "This is a 2D game of a Infinity Spaceship Ride,the path is infinite but along the path there is asteriods you can either dodge it by using left or right arrow keys or shoot it down by pressing Q. Tech Stack: Scratch Game Engine, Adobe Express, Canva, Figma",
+      "url": "https://scratch.mit.edu/projects/1209027510"
+    },
+    {
+      "title": "SINGHAM – Secure Intelligence for Network Guarding, Hazard Analysis & Monitoring",
+      "body": "AI-powered cybersecurity platform unifying email analysis, URL detection, QR verification, and malware detection into a single intelligent interface to protect everyday users from digital threats.",
+      "url": "https://github.com/deon-george/SINGHAM"
+    },
+    {
+      "title": "PaperMatch",
+      "body": "Compare a research paper (PDF) against a seminar presentation (PPTX) and get an instant, evidence-based similarity score. PaperMatch uses retrieval-augmented generation (RAG) to break a paper into sections, match every slide against the paper’s content, and report how well the presentation represents the paper — section by section, topic by topic.",
+      "url": "https://github.com/deon-george/PaperMatch"
+    }
+  ],
+  "awards": "• 1st Place – SAEINDIA Bio-Mimicry Ideathon college level (2025)\n• 2nd Place – Mobile App Development Competition, SAEINDIA college level (2025)\n• 2nd Place – Think Ovation Ideathon, MuLearn, South Zone Level (2026)\n• 3rd Place – ScratchX Game Development Competition, MuLearn, South Zone Level (2026)\n• Best Position - IEEE-CS/RAS Web Competition for College of Engineering Karunagappally (Aug 2025)",
+  "languages": "English, Malayalam"
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/deonGeorge.pdf
+tests/rendered.mjs
+*.log
+public/profile-trophies.svg
+.env
+.env.*
+!.env.example
